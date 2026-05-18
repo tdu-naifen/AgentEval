@@ -1,0 +1,15 @@
+[project]
+name = "langfuse-eval-poc"
+version = "0.1.0"
+description = "Explore Langfuse features with local LLM via LM Studio"
+requires-python = ">=3.11"
+dependencies = [
+    "langfuse>=2.0",
+    "openai>=1.0",
+    "pyyaml>=6.0",
+    "litellm>=1.0",
+    "langgraph>=0.2",
+    "langchain-openai>=0.3",
+    "langchain-core>=0.3",
+    "langchain>=0.3",
+]
