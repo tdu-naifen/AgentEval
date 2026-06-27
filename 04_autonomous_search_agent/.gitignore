@@ -1,0 +1,7 @@
+# Per-run MCP config written by copilot_mcp_agent.py at runtime (deleted after
+# each run; ignored so a crash-interrupted run never leaks it into git).
+.search_mcp_config.json
+
+# Python caches
+__pycache__/
+*.py[cod]
