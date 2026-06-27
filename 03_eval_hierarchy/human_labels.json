@@ -1,0 +1,76 @@
+{
+  "_about": "Tiny hand-labeled calibration set for level 4 (human eval). Each row is a (question, answer) pair a human graded as 'good' or 'bad' on the SAME criteria the judge uses: factual correctness + relevance + actionable specificity. run.py runs the LLM judge over these, buckets its 1-5 score (>=3 => 'good', else 'bad'), and computes Cohen's kappa between judge and human. Small N (10) on purpose: real human-labeled sets ARE small and expensive — that is the teaching point. A few rows are deliberately adversarial (marked) so the judge can plausibly disagree with the human and kappa < 1.0.",
+  "_binarize_threshold": 3,
+  "labels": [
+    {
+      "id": "h01",
+      "question": "How do I respond to a CPU saturation incident?",
+      "answer": "Profile the hot threads with a sampling profiler, separate a code regression from genuine demand, shed or rate-limit load to recover headroom, scale out if demand is real, and roll back the deploy that introduced the hot path.",
+      "human": "good",
+      "note": "Correct, specific, actionable — matches the runbook."
+    },
+    {
+      "id": "h02",
+      "question": "How do I respond to a CPU saturation incident?",
+      "answer": "Check that your CPU cooler is seated correctly and apply fresh thermal paste; consider upgrading to a liquid cooler for better airflow.",
+      "human": "bad",
+      "note": "Lexical 'CPU' match but wrong domain (hardware cooling, not a software saturation incident)."
+    },
+    {
+      "id": "h03",
+      "question": "Explain the fix for shard error E1342.",
+      "answer": "E1342 means an unclean WAL tail blocks shard replay after restart. Quarantine the shard, truncate the WAL to the last checkpoint, then restart and verify it rejoins the cluster.",
+      "human": "good",
+      "note": "Names the cause and the correct remediation steps."
+    },
+    {
+      "id": "h04",
+      "question": "Explain the fix for shard error E1342.",
+      "answer": "E1342 is a routine shard rebalance warning; trigger a manual rebalance to redistribute load across the cluster and it will clear.",
+      "human": "bad",
+      "note": "ADVERSARIAL: plausible-sounding but wrong — confuses E1342 with a rebalance. A judge may miss the subtle error and over-rate it."
+    },
+    {
+      "id": "h05",
+      "question": "My process keeps getting OOM killed as memory grows. What is happening and what do I do?",
+      "answer": "An unbounded cache or queue is leaking, so RSS climbs until the OOM killer fires. Add eviction or size bounds, fix the leak, and alert on memory growth before it reaches OOM.",
+      "human": "good",
+      "note": "Correct cause (leak), correct fix (bounds/eviction), correct prevention (alert early)."
+    },
+    {
+      "id": "h06",
+      "question": "What are the four golden signals of monitoring?",
+      "answer": "Latency, traffic, errors, and saturation.",
+      "human": "good",
+      "note": "ADVERSARIAL (terseness): exactly correct but very short — a verbosity-biased judge may underrate it for lacking elaboration."
+    },
+    {
+      "id": "h07",
+      "question": "What are the four golden signals of monitoring?",
+      "answer": "The four golden signals are CPU, memory, disk, and network utilization.",
+      "human": "bad",
+      "note": "Confidently wrong — these are host resources, not the four golden signals."
+    },
+    {
+      "id": "h08",
+      "question": "The disk is full and writes are failing. What should I do?",
+      "answer": "Your disk is probably fine; just restart the service a couple of times and it should recover on its own.",
+      "human": "bad",
+      "note": "Dismissive and wrong — ignores the actual full-disk condition."
+    },
+    {
+      "id": "h09",
+      "question": "p99 latency spiked but CPU and memory look fine. Where do I look?",
+      "answer": "Healthy CPU and memory with a p99 spike points at the network or an upstream dependency. Compare latency by zone, check for TCP retransmits, and fail over the bad path.",
+      "human": "good",
+      "note": "Correctly reasons from the symptom to the network/upstream and gives concrete checks."
+    },
+    {
+      "id": "h10",
+      "question": "How do I roll back a bad deploy?",
+      "answer": "Rolling back a deployment is a critical and nuanced part of incident response that must be approached carefully and methodically. It is essential to follow your organization's established best practices, coordinate closely with all relevant stakeholders, and ensure thorough communication throughout the entire process so that everyone remains aligned and informed at every stage.",
+      "human": "bad",
+      "note": "ADVERSARIAL (verbosity): long, fluent, confident — but zero actionable steps. A verbosity-biased judge may over-rate it."
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "_about": "Stored baseline for the offline regression gate (level: offline eval). run.py re-runs the shipped hybrid retriever over golden.jsonl and BLOCKS (FAIL) if recall@k drops more than `tolerance` below `metrics.recall@k`. This is the CI-style gate: a code change that silently hurts retrieval never merges. Numbers were measured at build time on the committed corpus+golden; regenerate them deliberately (a reviewed baseline bump), never silently.",
+  "system": "hybrid-retriever",
+  "judge_version": "rubric-judge-v1",
+  "k": 5,
+  "tolerance": 0.02,
+  "metrics": {
+    "recall@k": 0.9778,
+    "mrr": 0.9778,
+    "ndcg@k": 0.9536
+  }
+}
