@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "agenteval-corpus": {
+      "command": "uv",
+      "args": ["run", "python", "00_shared/mcp_tools/server.py", "--serve"],
+      "env": {}
+    }
+  }
+}

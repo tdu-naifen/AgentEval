@@ -1,0 +1,19 @@
+# Python bytecode / caches
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# Virtual env
+.venv/
+
+# Trace artifacts written by 00_shared/trace.py at runtime
+00_shared/traces/
+
+# Local model caches (fastembed / huggingface) if they ever land in-repo
+.fastembed_cache/
+
+# OS noise
+.DS_Store
