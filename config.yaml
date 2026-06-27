@@ -1,0 +1,36 @@
+# =============================================================
+# LLM Provider Configuration
+# Default: LM Studio local endpoint (OpenAI-compatible)
+# =============================================================
+
+active_provider: lmstudio  # lmstudio | openai | anthropic | ollama
+
+providers:
+  lmstudio:
+    api_key: lm-studio              # LM Studio doesn't need a real key
+    model: google/gemma-4-26b-a4b
+    base_url: http://localhost:1234/v1
+
+  openai:
+    api_key: ${OPENAI_API_KEY}
+    model: gpt-4o-mini
+    base_url: null
+
+  anthropic:
+    api_key: ${ANTHROPIC_API_KEY}
+    model: claude-sonnet-4-20250514
+    base_url: null
+
+  ollama:
+    api_key: ollama
+    model: llama3.2
+    base_url: http://localhost:11434/v1
+
+# =============================================================
+# Langfuse (local Docker: docker compose up)
+# After first login, create a project and paste keys here or set env vars
+# =============================================================
+langfuse:
+  public_key: pk-lf-bbf56b4e-0fdf-4c1f-b7b1-68ce88b3a888
+  secret_key: sk-lf-272bf39c-a19c-40db-bd00-5475bd081d30
+  base_url: http://localhost:3100
