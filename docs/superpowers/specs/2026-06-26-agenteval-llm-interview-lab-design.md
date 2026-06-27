@@ -265,6 +265,25 @@ section numbers it covers.
 - **Idempotent setup:** a top-level `setup` step (documented in README) installs deps and builds the
   index; folders fail with a clear message if setup hasn't run.
 
+### 5.1 Commenting & documentation convention (teaching-first — REQUIRED)
+
+This repo is read far more than it is run; comments are a first-class deliverable, not an
+afterthought. Every file must make a reader understand *why it exists and what it is for*, so the
+file can teach the concept on its own:
+
+- **Module docstring** at the top of every `.py`: 2–5 sentences stating (a) the file's purpose,
+  (b) the interview concept it demonstrates, (c) where it sits in the Ingest→Retrieve→Reason→
+  Validate→Surface→Learn loop, and (d) the note section it maps to (e.g. "§5.3 LLM-as-judge").
+- **Function/class docstrings:** what it does, *why it exists*, args/returns, and the specific
+  trade-off being demonstrated if any.
+- **Inline comments explain "why," not "what":** at each non-obvious step, state the reasoning
+  (e.g. "chunk on headings so a section's context stays intact" / "RRF fuses ranks so a doc strong
+  in *either* retriever still surfaces"). Avoid comments that merely restate the code.
+- **Narrated demo output:** each `run.py` prints labeled, step-by-step output so a printed run
+  reads like a walkthrough of the concept, not raw dumps.
+- Comments in English, concise, no dead code. Target reader: an engineer studying for this
+  interview who has the spec open but not the rest of the codebase in their head.
+
 ## 6. Risks & mitigations
 
 | Risk | Likelihood | Mitigation |
@@ -292,4 +311,7 @@ Each step is independently runnable and demoable before the next begins.
 - The retrieval bake-off reproduces the CPU collision and shows hybrid fixing it.
 - The eval folder runs all four hierarchy levels and reports a judge-vs-human κ.
 - Each folder's `README.md` carries its framework, 金句, and "why not the alternative" line.
+- Every `.py` follows the teaching-comment convention (§5.1): purpose-stating module docstring,
+  docstrings on functions/classes, and "why"-focused inline comments. A reader can learn the
+  concept from the file alone.
 - Repo `README.md` maps folders → interview-note sections and states the 30-second scoping checklist.
